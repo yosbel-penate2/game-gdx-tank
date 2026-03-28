@@ -15,26 +15,26 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 public class Main extends ApplicationAdapter {
     private SpriteBatch batch;
     private Texture image;
-    private Texture bucketTexture;
-    private Sprite bucketSprite;
+    private Texture tankTexture;
+    private Sprite tankSprite;
     private float moveSpeed = 200f;
 
     @Override
     public void create() {
         batch = new SpriteBatch();
         image = new Texture("libgdx.png");
-        bucketTexture = new Texture("bucket.png");
-        bucketSprite = new Sprite(bucketTexture);
+        tankTexture = new Texture("bucket.png");
+        tankSprite = new Sprite(tankTexture);
 
         // Posición inicial del cubo (centrado horizontalmente)
-        bucketSprite.setPosition((Gdx.graphics.getWidth() - bucketSprite.getWidth()) / 2, 50);
+        tankSprite.setPosition((Gdx.graphics.getWidth() - tankSprite.getWidth()) / 2, 50);
 
         Controllers.addListener(new ControllerAdapter() {
             @Override
             public boolean axisMoved(Controller controller, int axisIndex, float value) {
                 if (axisIndex == 0 && Math.abs(value) > 0.2f) {
                     float delta = Gdx.graphics.getDeltaTime();
-                    bucketSprite.translateX(value * moveSpeed * delta);
+                    tankSprite.translateX(value * moveSpeed * delta);
                     return true;
                 }
                 return false;
@@ -45,9 +45,9 @@ public class Main extends ApplicationAdapter {
                 if (povIndex == 0) {
                     float delta = Gdx.graphics.getDeltaTime();
                     if (value == PovDirection.west) {
-                        bucketSprite.translateX(-moveSpeed * delta);
+                        tankSprite.translateX(-moveSpeed * delta);
                     } else if (value == PovDirection.east) {
-                        bucketSprite.translateX(moveSpeed * delta);
+                        tankSprite.translateX(moveSpeed * delta);
                     }
                     return true;
                 }
@@ -59,13 +59,12 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void render() {
-        // Limpiar pantalla usando OpenGL
         Gdx.gl.glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         batch.begin();
         batch.draw(image, 140, 210);
-        bucketSprite.draw(batch);
+        tankSprite.draw(batch);
         batch.end();
     }
 
@@ -73,6 +72,6 @@ public class Main extends ApplicationAdapter {
     public void dispose() {
         batch.dispose();
         image.dispose();
-        bucketTexture.dispose();
+        tankTexture.dispose();
     }
 }
