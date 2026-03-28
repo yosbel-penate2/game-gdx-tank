@@ -17,7 +17,7 @@ public class Main extends ApplicationAdapter {
     private Texture image;
     private Texture bucketTexture;
     private Sprite bucketSprite;
-    private float moveSpeed = 200f; // Velocidad de movimiento en unidades por segundo
+    private float moveSpeed = 200f;
 
     @Override
     public void create() {
@@ -65,7 +65,7 @@ public class Main extends ApplicationAdapter {
 
         batch.begin();
         batch.draw(image, 140, 210);
-        bucketSprite.draw(batch); // <-- Aquí se dibuja el cubo
+        bucketSprite.draw(batch);
         batch.end();
     }
 
@@ -74,22 +74,5 @@ public class Main extends ApplicationAdapter {
         batch.dispose();
         image.dispose();
         bucketTexture.dispose();
-    }
-
-    // Método de entrada por polling (opcional, actualmente no usado)
-    private void input() {
-        for (Controller controller : Controllers.getControllers()) {
-            PovDirection pov = controller.getPov(0);
-            if (pov == PovDirection.west) {
-                bucketSprite.translateX(-moveSpeed * Gdx.graphics.getDeltaTime());
-            } else if (pov == PovDirection.east) {
-                bucketSprite.translateX(moveSpeed * Gdx.graphics.getDeltaTime());
-            }
-
-            float axisX = controller.getAxis(0);
-            if (Math.abs(axisX) > 0.2f) {
-                bucketSprite.translateX(axisX * moveSpeed * Gdx.graphics.getDeltaTime());
-            }
-        }
     }
 }
